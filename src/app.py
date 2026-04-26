@@ -552,10 +552,19 @@ def show_characteristics(records):
         
         with col2:
             st.subheader("📋 词汇详情")
-            df = pd.DataFrame(words, columns=['词汇', '使用次数'])
-            df['排名'] = range(1, len(df) + 1)
-            df = df[['排名', '词汇', '使用次数']]
-            st.dataframe(df, use_container_width=True)
+            if words:
+                df_data = []
+                for i, (word, count) in enumerate(words, 1):
+                    df_data.append({
+                        '排名': i,
+                        '词汇': str(word),
+                        '使用次数': int(count)
+                    })
+                if df_data:
+                    df = pd.DataFrame(df_data)
+                    st.dataframe(df, use_container_width=True)
+            else:
+                st.info("暂无词汇数据")
     
     st.subheader("📋 所有成员词汇统计")
     all_stats = []
@@ -644,12 +653,15 @@ def show_ranking(records):
             
             df_data.append({
                 '排名': f"{medal} {i}",
-                '群成员': name,
-                '发言数': count
+                '群成员': str(name),
+                '发言数': int(count)
             })
         
-        df = pd.DataFrame(df_data)
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        if df_data:
+            df = pd.DataFrame(df_data)
+            st.dataframe(df, use_container_width=True)
+        else:
+            st.info("暂无数据")
     
     st.subheader("💡 统计摘要")
     col_a, col_b, col_c, col_d = st.columns(4)
@@ -732,8 +744,9 @@ def show_message_types(records):
                 '数量': count,
                 '占比': f"{percentage:.1f}%"
             })
-        df = pd.DataFrame(df_data)
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        if df_data:
+            df = pd.DataFrame(df_data)
+            st.dataframe(df, use_container_width=True)
     
     st.subheader("💡 分析结论")
     col_a, col_b, col_c = st.columns(3)
@@ -821,7 +834,8 @@ def show_trend(records):
             {'星期': k, '消息数': v}
             for k, v in weekly_dist.items()
         ])
-        st.dataframe(df_weekly, use_container_width=True, hide_index=True)
+        if not df_weekly.empty:
+            st.dataframe(df_weekly, use_container_width=True)
     
     with col2:
         st.write("**月度消息分布：")
@@ -831,7 +845,8 @@ def show_trend(records):
                 {'月份': k, '消息数': v}
                 for k, v in monthly_trend
             ])
-            st.dataframe(df_monthly, use_container_width=True, hide_index=True)
+            if not df_monthly.empty:
+                st.dataframe(df_monthly, use_container_width=True)
     
     st.subheader("💡 分析结论")
     col_a, col_b, col_c = st.columns(3)
