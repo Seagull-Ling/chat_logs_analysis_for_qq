@@ -488,7 +488,7 @@ def show_intimacy(records):
     with col2:
         st.subheader("📋 互动详情")
         df_data = []
-        for i, ((p1, p2), cnt in enumerate(interactions[:20], 1):
+        for i, ((p1, p2), cnt) in enumerate(interactions[:20], 1):
             df_data.append({
                 '排名': i,
                 '人物A': p1,
@@ -694,7 +694,7 @@ def show_message_types(records):
         fig, axes = plt.subplots(1, 2, figsize=(14, 6))
         
         ax1 = axes[0]
-        colors = plt.cm.Set3(np.linspace(0, 1, len(type_counts))))
+        colors = plt.cm.Set3(np.linspace(0, 1, len(type_counts)))
         wedges, texts, autotexts = ax1.pie(
             type_counts.values(),
             labels=type_counts.keys(),
